@@ -3,14 +3,13 @@ import { relations } from "drizzle-orm";
 
 // Users table
 export const users = pgTable("users", {
-    id: uuid("id").primaryKey().defaultRandom(),
+    id: text("id").primaryKey(),
     email: text("email").notNull().unique(),
     name: text("name").notNull(),
     phone_number: text("phone_number"),
     country: text("country"),
     date_of_birth: date("date_of_birth"),
     gender: text("gender"),
-    password_hash: text("password_hash").notNull(),
     created_at: timestamp("created_at").defaultNow(),
     updated_at: timestamp("updated_at").defaultNow()
 });

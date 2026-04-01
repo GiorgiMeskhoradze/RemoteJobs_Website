@@ -1,7 +1,9 @@
 import express from "express";
 import cors from "cors"
 import {ENV} from "./config/env"
-import { clerkMiddleware } from '@clerk/express'
+import { clerkMiddleware } from "@clerk/express";
+import userRoutes from "./routes/userRoutes"
+import jobRoutes from "./routes/jobRoutes"
 
 const app = express()
 
@@ -21,5 +23,9 @@ app.get("/", (req,res) => {
         }
     })
 })
+
+app.use("/api/users", userRoutes)
+app.use("/api/jobs", jobRoutes)
+
 
 app.listen(ENV.PORT, () => console.log("Server is up and running on PORT:", ENV.PORT))
